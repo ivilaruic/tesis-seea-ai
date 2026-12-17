@@ -1,6 +1,9 @@
-Criterio,SEEA tradicional,SEEA-AI
-Frecuencia de actualización,"Variable según programa, indicador y mandato",Actualización satelital potencial; latencia no medida
-Resolución espacial,"Nacional/subnacional, con productos espaciales según programa",Píxel/cuenca según producto y escala de procesamiento
-Error biofísico,"Inventarios, modelos y controles estadísticos oficiales",R²/RMSE internos y validación por bloques; validación de campo pendiente
-Reproducibilidad,Variable según documentación y acceso a microdatos,"Parcial: código abierto, ejecución y activos no totalmente archivados"
-Coste operativo,No comparable sin perímetro funcional común,No estimado de forma auditada
+Indicador,2020,2024,Fuente
+NDVI,"0,773","0,792",Sentinel-2
+Indicador C (verdor),"0,904","0,926","Sentinel-2 (ref. L = 0,05; H = 0,85)"
+Biomasa aérea de carbono (tCO₂/ha),"409,8","414,0",Random Forest
+NDVI (verificación),—,"0,813",Landsat 8
+Pérdida de cubierta arbórea (ha),—,57.141,Hansen GFC
+"Alertas de perturbación forestal confirmadas (RADD, Alert = 3; ha)",—,148.930,RADD/GFW (cifra no fiable; véase el epígrafe 5.2.4.3)
+Área quemada (ha),—,2.757,MODIS
+Pérdida con firma espectral minera probable (ha),—,1.371,Hansen SWIR/NDVI

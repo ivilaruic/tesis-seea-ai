@@ -1,5 +1,5 @@
-Indicador IA / EO,Variable biofísica estimada,Cuenta SEEA-EA asociada,Uso económico
-Clasificación de cobertura del suelo,Extensión del ecosistema,Cuenta de extensión,Delimita el stock físico del activo natural
+Indicador EO / ML,Variable biofísica estimada,Cuenta SEEA-EA asociada,Uso económico
+Clasificación de cobertura del suelo,Extensión del ecosistema,Cuenta de extensión (no implementada; requiere la tipología IUCN GET),Delimita el stock físico del activo natural
 NDVI / GNDVI / EVI,Proxy unidimensional de verdor/vegetación,Insumo potencial para indicadores de condición; no cuenta completa,Describe cambio relativo bajo referencias asumidas
 Biomasa aérea estimada (Random Forest),Carbono almacenado,Información física de carbono de biomasa aérea,Insumo para escenarios de exposición del carbono
 "Pérdida de cubierta arbórea y alertas de perturbación (Hansen, RADD)",Pérdida de cubierta arbórea; perturbación,Indicador de perturbación; requiere reconciliación espacial,Localiza pérdidas cartografiadas; no atribuye causalidad

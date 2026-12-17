@@ -2,7 +2,7 @@
 // TESIS DOCTORAL · SEEA-AI · Ivan Vilar Ramírez
 // Script: validation_madre_de_dios.js
 // Qué hace: Alto Madre de Dios 2020-2024: cuenta completa (área por prefijo Pfafstetter en hybas_8).
-// Dónde se usa en la tesis: Epígrafe 5.2.4.3; Tabla 10; Anexo I; datos/resultados_gee/madre_de_dios_indicadores.csv
+// Dónde se usa en la tesis: Epígrafe 5.2.4.3; Tabla 9; Anexo I; datos/resultados_gee/madre_de_dios_indicadores.csv
 // Ejecución: Google Earth Engine Code Editor (code.earthengine.google.com).
 // Activo requerido: ninguno (las cuencas se delimitan con HydroSHEDS/HydroBASINS).
 // Los comentarios internos del código pueden estar en inglés (versión de trabajo original).
@@ -137,9 +137,16 @@ areaHa(hansen, 100, 'HansenLoss_ha_2020_2024');
 // FIX (post first run): the RADD alert collection covers all of South
 // America; without a spatial filter before mosaic(), the sort+mosaic over
 // the full continent-scale collection timed out on this AOI. Restrict to the
-// AOI up front, and use a coarser scale for the area sum (RADD alerts are
-// dense here from mining, so 30 m timed out; 100 m is still fine for a
-// hectare total — the exported GeoTIFF below stays at native resolution).
+// AOI up front, and use a coarser scale for the area sum (30 m timed out).
+// AVISO (v1.4): la superficie RADD que produce este bloque (148.930 ha) NO se
+// considera fiable y la tesis no la usa en escenarios monetarios (epígrafe
+// 5.2.4.3). Motivos: (1) sort(descendente) + mosaic() deja en cada píxel la
+// versión más antigua con dato, no la más reciente (el proveedor usa first());
+// (2) la suma a 100 m de una máscara categórica de 10 m lee niveles agregados
+// de la pirámide y puede dilatarla; (3) este script no exporta RADD a
+// resolución nativa. El bloque se conserva sin cambios porque es el que generó
+// la cifra publicada. El recálculo corregido, todavía no ejecutado, está en
+// gee/radd_hansen_recalculo.js.
 var radd = ee.ImageCollection('projects/radar-wur/raddalert/v1')
   .filterBounds(aoi)
   .filterMetadata('layer', 'contains', 'alert').filterMetadata('geography', 'equals', 'sa')

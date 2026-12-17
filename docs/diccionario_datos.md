@@ -23,9 +23,9 @@ Todos los CSV están codificados en UTF-8 y usan la coma como separador.
 | `sinu_indicadores.csv` | Indicadores del Sinú en 2020 y 2024 | `variable`, `valor_2020`, `valor_2024`, `unidad`, `escala`, `fuente`, `script` |
 | `madre_de_dios_indicadores.csv` | Indicadores del Alto Madre de Dios en 2020 y 2024 | igual que el anterior |
 | `random_forest_metricas.csv` | Muestras, partición y métricas del Random Forest de biomasa | `n_entrenamiento`, `n_prueba`, `r2_prueba`, `rmse_tC_ha`, `rmse_tCO2_ha` |
-| `comparacion_productos_referencia.csv` | Comparación celda a celda con ESA CCI 2020 y GEDI L4B (configuraciones A, B y C; Tabla 11) | `configuracion`, `referencia`, `n`, `media_referencia_tCO2_ha`, `media_rf_tCO2_ha`, `sesgo_pct`, `rmse_tCO2_ha`, `r2_1a1`, `r_pearson` |
+| `comparacion_productos_referencia.csv` | Comparación celda a celda con ESA CCI 2020 y GEDI L4B (configuraciones A, B y C; Tabla 10) | `configuracion`, `referencia`, `n`, `media_referencia_tCO2_ha`, `media_rf_tCO2_ha`, `sesgo_pct`, `rmse_tCO2_ha`, `r2_1a1`, `r_pearson` |
 | `densidad_pixeles_perdidos.csv` | Densidad en los píxeles de pérdida Hansen 2021–2024 y exposición implícita | `densidad_media_cuenca_2020_tCO2_ha`, `densidad_pixeles_perdidos_2021_2024_tCO2_ha`, `exposicion_con_densidad_pixeles_perdidos_MUSD` |
-| `validacion_cruzada_bloques.csv` | Validación cruzada de cinco pliegues, aleatoria y por bloques (Tabla 12) | `particion`, `referencia`, `n`, `sesgo_pct`, `rmse_tCO2_ha`, `r2_1a1`, `r_pearson` |
+| `validacion_cruzada_bloques.csv` | Validación cruzada de cinco pliegues, aleatoria y por bloques (Tabla 11) | `particion`, `referencia`, `n`, `sesgo_pct`, `rmse_tCO2_ha`, `r2_1a1`, `r_pearson` |
 | `sensibilidad_etiqueta_2020.csv` | Resultados con la etiqueta ESA CCI 2020 frente a la principal | `densidad_media_cuenca_tCO2_ha`, `densidad_pixeles_perdidos_tCO2_ha`, `sesgo_frente_GEDI_pct`, `exposicion_densidad_cuenca_MUSD` |
 | `benchmark_murray_darling.csv` | Comparación por hectárea con Smith et al. (2025) | `seea_ai`, `smith_et_al_2025`, `unidad`, `lectura` |
 

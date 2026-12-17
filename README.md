@@ -14,7 +14,7 @@ Este repositorio reúne todo lo que sustenta las cifras empíricas de la tesis:
 
 Parte del repositorio de trabajo del proyecto, con todo su historial de cambios, e incorpora las validaciones y la documentación elaboradas para el depósito. Cada tabla y cada epígrafe con resultados cuantitativos se puede rastrear hasta un script de Google Earth Engine y un archivo de datos (véase `docs/correspondencia_tesis.md`).
 
-> **Versión de depósito:** la versión que corresponde exactamente al texto depositado es la *release* etiquetada `v1.3-deposito` (las etiquetas `v1.0`–`v1.2` se conservan como versiones históricas).
+> **Versión de depósito:** la versión que corresponde exactamente al texto depositado es la *release* etiquetada `v1.4-deposito` (las etiquetas `v1.0`–`v1.3` se conservan como versiones históricas).
 
 ---
 
@@ -30,9 +30,10 @@ gee/                         Scripts de Google Earth Engine (JavaScript) que gen
   rf_biomass_mdb_to_madrededios.js  Random Forest de biomasa: Murray–Darling → Alto Madre de Dios
   validation_tropical_ind.js   Comparación con ESA CCI y GEDI; cuencas retenidas (epígrafe 5.2.4.6)
   validation_blocks_label2020.js  Validación por bloques y etiqueta de 2020 (epígrafe 5.2.4.7)
+  radd_hansen_recalculo.js     Recálculo corregido de RADD, Hansen y su intersección a resolución nativa (NO ejecutado; epígrafes 5.2.4.3 y 6.2.2)
 calculos/
-  verificar_cifras_tesis.py  Recalcula las 59 cifras derivadas de la tesis (escenarios, contrastes, conversiones) y las compara con el texto
-  verificacion_cifras.csv    Resultado de la verificación (59 de 59 coinciden)
+  verificar_cifras_tesis.py  Recalcula las 79 cifras derivadas de la tesis (escenarios, contrastes, conversiones) y las compara con el texto
+  verificacion_cifras.csv    Resultado de la verificación (79 de 79 coinciden)
   figuras_tesis.py           Genera las Figuras 8 y 9 de la tesis a partir de los CSV
 datos/
   fuentes_datos.csv          Las 21 fuentes de datos: identificador, versión, resolución, periodo, uso y DOI

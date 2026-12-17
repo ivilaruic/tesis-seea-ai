@@ -6,7 +6,7 @@ NDVI Landsat 8,,0.813,índice,500 m,Landsat 8 (diferencia S2 - Landsat = -0.021)
 producción primaria neta (2020 y 2023),48.8,49.6,tCO2/ha·año,500 m,MODIS MOD17A3HGF,validation_madre_de_dios.js
 proxy de pérdida de suelo (RUSLE),,0.32,t/ha·año,1000 m,CHIRPS + SRTM + NDVI,validation_madre_de_dios.js
 pérdida de cubierta arbórea Hansen 2020-2024,,57141,ha,100 m,Hansen GFC v1.12,validation_madre_de_dios.js
-alertas RADD 2020-2024,,148930.05,ha,100 m,WUR RADD (Sentinel-1),validation_madre_de_dios.js
+alertas RADD 2020-2024,,148930.05,ha,100 m,WUR RADD (Sentinel-1); cifra no fiable (mosaic en orden descendente y suma a 100 m); no se usa en escenarios monetarios,validation_madre_de_dios.js
 área quemada MODIS 2020-2024,,2757,ha,500 m,MODIS MCD64A1,validation_madre_de_dios.js
 pérdida con firma minera (máscara SWIR/NDVI),,1371,ha,100 m,Hansen ∩ SWIR alto / NDVI bajo,validation_madre_de_dios.js
 densidad de carbono de la biomasa aérea (Random Forest),409.8,414.0,tCO2/ha,500 m,módulo Random Forest (configuración B),rf_biomass_mdb_to_madrededios.js

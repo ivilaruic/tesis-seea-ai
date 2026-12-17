@@ -37,3 +37,10 @@
 - **Independencia de las referencias.** ESA CCI y GEDI no son plenamente independientes de la etiqueta ni entre sí: la etiqueta integra mapas derivados de radar, y CCI v6 usa alometrías basadas en GEDI e ICESat-2.
 - **Validación de campo.** No se ha hecho: se solicitaron los datos al IDEAM y a RAINFOR sin obtener acceso.
 - **Demostración sintética.** La carpeta `python_pipeline/` usa datos sintéticos (`offline_sample`) y **no** reproduce resultados empíricos de la tesis.
+
+## Superficies RADD: estado y recálculo pendiente (v1.4)
+- Las superficies RADD registradas (5.605 ha en el Sinú; 148.930 ha en el Alto Madre de Dios) se obtuvieron con `sort('system:time_end', false).mosaic()`, que deja en cada píxel la versión más antigua con dato; el proveedor indica `first()`.
+- En el Alto Madre de Dios, la suma se hizo además a 100 m sobre una máscara de 10 m. La tesis considera esa cifra no fiable y no la usa en escenarios monetarios; la del Sinú es provisional. La causa del exceso frente a Hansen no está identificada.
+- `gee/radd_hansen_recalculo.js` contiene el recálculo corregido (última versión de la colección, mallas nativas, intersección Hansen∩RADD y diagnóstico de versión frente a escala). No se ha ejecutado: ninguna cifra de la tesis procede de él.
+- Los scripts originales se conservan sin cambios de código porque son los que generaron las cifras publicadas; solo se han añadido avisos en los comentarios.
+

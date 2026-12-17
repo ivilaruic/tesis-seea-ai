@@ -115,6 +115,11 @@ var hansen = gfc.select('lossyear').gte(20).and(gfc.select('lossyear').lte(24)).
 Map.addLayer(hansen.selfMask(), {palette: ['red']}, 'Hansen Loss 2020-2024');
 areaHa(hansen, 30, 'HansenLoss_ha_2020_2024');
 
+// AVISO (v1.4): sort(descendente) + mosaic() deja en cada píxel la versión más
+// antigua con dato, no la más reciente (el proveedor usa first()). La superficie
+// RADD del Sinú (5.605 ha) es por ello PROVISIONAL (tesis, epígrafes 5.2.4 y
+// 5.2.4.3). El bloque se conserva sin cambios porque generó la cifra publicada;
+// el recálculo corregido, todavía no ejecutado, está en gee/radd_hansen_recalculo.js.
 var radd = ee.ImageCollection('projects/radar-wur/raddalert/v1')
   .filterMetadata('layer', 'contains', 'alert').filterMetadata('geography', 'equals', 'sa')
   .sort('system:time_end', false).mosaic();

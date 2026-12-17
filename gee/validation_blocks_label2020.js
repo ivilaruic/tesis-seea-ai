@@ -2,7 +2,7 @@
 // TESIS DOCTORAL · SEEA-AI · Ivan Vilar Ramírez
 // Script: validation_blocks_label2020.js
 // Qué hace: Validación cruzada de cinco pliegues (aleatoria y por bloques espaciales) y sensibilidad a la etiqueta ESA CCI 2020.
-// Dónde se usa en la tesis: Epígrafe 5.2.4.7; Tabla 12; datos/resultados_gee/validacion_cruzada_bloques.csv y sensibilidad_etiqueta_2020.csv
+// Dónde se usa en la tesis: Epígrafe 5.2.4.7; Tabla 11; datos/resultados_gee/validacion_cruzada_bloques.csv y sensibilidad_etiqueta_2020.csv
 // Ejecución: Google Earth Engine Code Editor (code.earthengine.google.com).
 // Activo requerido: projects/seea-ai/assets/mdb_boundary (véase docs/limite_murray_darling.md).
 // Los comentarios internos del código pueden estar en inglés (versión de trabajo original).

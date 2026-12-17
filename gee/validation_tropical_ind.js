@@ -2,7 +2,7 @@
 // TESIS DOCTORAL · SEEA-AI · Ivan Vilar Ramírez
 // Script: validation_tropical_ind.js
 // Qué hace: Comparación de la densidad de carbono del Random Forest con ESA CCI Biomass v6.0 (2020) y GEDI L4B v2; configuraciones A, B y C (cuenca retenida); densidad en píxeles de pérdida 2021-2024.
-// Dónde se usa en la tesis: Epígrafe 5.2.4.6; Tabla 11; datos/resultados_gee/comparacion_productos_referencia.csv y densidad_pixeles_perdidos.csv
+// Dónde se usa en la tesis: Epígrafe 5.2.4.6; Tabla 10; datos/resultados_gee/comparacion_productos_referencia.csv y densidad_pixeles_perdidos.csv
 // Ejecución: Google Earth Engine Code Editor (code.earthengine.google.com).
 // Activo requerido: projects/seea-ai/assets/mdb_boundary (véase docs/limite_murray_darling.md).
 // Los comentarios internos del código pueden estar en inglés (versión de trabajo original).

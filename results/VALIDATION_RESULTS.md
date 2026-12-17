@@ -39,8 +39,10 @@ Este archivo recoge las salidas de consola de los scripts de `gee/` que sustenta
 | Producción primaria neta 2020 / 2023 | 23,2 / 20,8 | tCO₂/ha·año | 500 m | anual | MODIS MOD17A3HGF |
 | Proxy de pérdida de suelo | 0,45 | t/ha·año | 1000 m | 2023-24 | CHIRPS + SRTM + NDVI |
 | Pérdida de cubierta arbórea Hansen | 14.580 | ha | 30 m | 2020-2024 | UMD Hansen GFC v1.12 |
-| Alertas RADD confirmadas (Alert = 3) | 5.605 | ha | 30 m | 2020-2024 | WUR RADD (Sentinel-1) |
+| Alertas RADD confirmadas (Alert = 3) | 5.605 | ha | 30 m | 2020-2024 | WUR RADD (Sentinel-1). **Cifra provisional** (véase la nota sobre RADD) |
 | Área quemada MODIS | 3.246 | ha | 500 m | 2020-2024 | MCD64A1 |
+
+> **Nota sobre RADD (v1.4).** Las superficies RADD de este registro se obtuvieron componiendo la colección con `sort('system:time_end', false).mosaic()`, que deja en cada píxel la versión más antigua con dato, en lugar de la imagen más reciente (`first()`), como indica el proveedor. En el Alto Madre de Dios, además, la suma se hizo a 100 m sobre una máscara de 10 m. La tesis (epígrafes 5.2.4.3, 5.2.7 y 6.2.2) trata la superficie RADD del Sinú como **provisional** y la del Alto Madre de Dios como **no fiable**, y no la emplea en escenarios monetarios; la causa del exceso frente a Hansen no está identificada. El recálculo corregido, todavía no ejecutado, está en `gee/radd_hansen_recalculo.js`.
 
 ## Lectura económica (Sinú) — epígrafe 5.2.4 y Tabla 8 de la tesis
 En la cuenca hay un aumento neto de verdor (ΔNDVI +0,058, calculado con valores sin redondear; ΔC +0,072, es decir, +11,2 %; ΔAGB +8,9 tCO₂/ha) que convive con pérdidas localizadas de cubierta arbórea. La exposición bruta del stock de carbono en los píxeles con pérdida de cubierta arbórea es **puntual**:
@@ -48,7 +50,8 @@ En la cuenca hay un aumento neto de verdor (ΔNDVI +0,058, calculado con valores
 14.580 ha × ≈130 tCO₂/ha ≈ 1,90 MtCO₂ → a 25 USD/tCO₂, ≈ **47,4 millones de USD**.
 
 - Sensibilidad a la densidad y al precio: de 32,1 a 65,6 millones.
-- Con fracción de liberación λ_R entre 0,30 y 1,00: de 14 a 47 millones.
+- La fracción de liberación λ_R no acota la reducción del stock; fecha la emisión. Con λ_R = 0,30 y 0,60, la parte emitida de inmediato sería de 14,2 y 28,4 millones.
+- Repartida en cinco años, la reducción bruta anual equivale al 0,12 % del PIB de Córdoba (0,08–0,35 % según la densidad y el precio; 0,23 % con la densidad de los píxeles perdidos; epígrafe 5.2.5.5).
 
 Al no ser un flujo anual, la cifra no se capitaliza. Con la densidad de los píxeles efectivamente perdidos, la exposición sería de 64,6 a 111,6 millones (epígrafe 5.2.4.6), por lo que el escenario base es conservador.
 
@@ -59,7 +62,7 @@ Al no ser un flujo anual, la cifra no se capitaliza. Con la densidad de los píx
 |---|---|---|---|---|---|
 | Superficie de la cuenca | 35.183,22 | km² | — | — | HydroSHEDS `hybas_8`, prefijo de `PFAF_ID` (PREFIX_LEN = 7) |
 | Pérdida de cubierta arbórea Hansen | 57.141 | ha | 100 m | 2020-2024 | UMD Hansen GFC v1.12 |
-| Alertas RADD confirmadas (Alert = 3) | 148.930,05 | ha | 100 m | 2020-2024 | WUR RADD (Sentinel-1) |
+| Alertas RADD confirmadas (Alert = 3) | 148.930,05 | ha | 100 m | 2020-2024 | WUR RADD (Sentinel-1). **Cifra no fiable; no se usa en escenarios monetarios** (véase la nota sobre RADD) |
 | NDVI 2020 / 2024 | 0,773 / 0,792 | – | 300 m | estación seca jun.-sep. 2020 / 2023 | Sentinel-2 |
 | Indicador de condición C (verdor) 2020 / 2024 | 0,904 / 0,926 | 0–1 | 300 m | jun–sep 2020 / 2023 | Sentinel-2 (referencia H = 0,85) |
 | NDVI Landsat 2024 | 0,813 | – | 500 m | jun–sep 2023 | Landsat 8 (diferencia S2 − Landsat = −0,021) |
@@ -93,7 +96,8 @@ La exposición del stock de carbono asociada a la pérdida de cubierta arbórea 
 57.141 ha × ≈410 tCO₂/ha ≈ 23,4 MtCO₂ → a 25 USD/tCO₂, ≈ **585,7 millones de USD**.
 
 - Sensibilidad a la densidad (390–430 tCO₂/ha) y al precio (20–30 USD/tCO₂): de 446 a 737 millones.
-- Con λ_R = 0,30 y 0,60: 175,7 y 351,4 millones.
+- La fracción de liberación λ_R no acota la reducción del stock; fecha la emisión. Con λ_R = 0,30 y 0,60, la parte emitida de inmediato sería de 175,7 y 351,4 millones.
+- Repartida en cinco años, la reducción bruta anual equivale a cerca del 13 % del PIB de Madre de Dios (8,5–18 % según la densidad y el precio; 12 % con la densidad de los píxeles perdidos; epígrafe 5.2.5.5).
 
 La cifra es un orden de magnitud superior a la del Sinú porque la superficie perdida es unas 3,9 veces mayor y la densidad de carbono, unas 3,2 veces más alta. Como en el Sinú, es una exposición puntual del stock y no un flujo anual, de modo que no se capitaliza.
 

@@ -7,7 +7,7 @@ NDVI medio,"0,563 → 0,622","0,773 → 0,792"
 "Pérdida de suelo, proxy RUSLE simplificado (t/ha·año)","0,45","0,32"
 "Verificación Landsat, Δ(S2-Landsat)","−0,033","−0,021"
 Pérdida de cubierta arbórea Hansen (ha),14.580,57.141
-Alertas RADD/GFW (ha),5.605,148.930
+Alertas RADD/GFW (ha),5.605 (provisional),148.930 (no fiable; epígrafe 5.2.4.3)
 Área quemada MODIS (ha),3.246,2.757
 Pérdida con firma minera probable (ha),n/a,1.371
 "Biomasa de carbono AGB, RF (tCO₂/ha)","132 → 140 (Δ +8,9; media de la imagen de diferencias sobre la máscara común de píxeles válidos, que no coincide con la diferencia de las medias de cada fecha)","409,8 → 414,0 (Δ +4,3; media de la imagen de diferencias sobre la máscara común de píxeles válidos, que no coincide con la diferencia de las medias de cada fecha)"

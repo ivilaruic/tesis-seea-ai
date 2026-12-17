@@ -41,20 +41,40 @@ B2,Stock CSIRO por ha (tCO2/ha),346.302,346,0.5,True,5.2.6; benchmark
 B3,Retención de sedimentos CSIRO por ha (t/ha·año),0.469,0.47,0.005,True,5.2.6; benchmark
 B4,NPP SEEA-AI frente a CSIRO (%),26.717,27,0.5,True,results/BENCHMARK
 D1,PIB de Córdoba 2024 en millones USD,7600.078,7600,1,True,5.2.5.5
-D2,"Sinú, pérdida anual de valor, escenario base (M USD)",9.477,9.5,0.05,True,5.2.5.5
-D3,"Sinú, pérdida anual de valor con lambda_R = 0,30 (M USD)",2.843,2.8,0.05,True,5.2.5.5
-D4,"Sinú, pérdida anual de valor con densidad de píxeles perdidos 306,08 (M USD)",22.313,22.3,0.05,True,5.2.5.5
-D5,"Sinú, pérdida anual de valor (base) en % del PIB de Córdoba",0.125,0.12,0.005,True,Resumen; 1.7; 5.2.5.5; 7.1
-D6,"Sinú, límite inferior en % del PIB de Córdoba",0.037,0.04,0.005,True,5.2.5.5
-D7,"Sinú, límite superior en % del PIB de Córdoba",0.294,0.29,0.005,True,5.2.5.5
-D8,PIB de Madre de Dios 2023 en millones USD,904.011,904,0.5,True,5.2.5.5
-D9,"AMdD, pérdida anual de valor, escenario base (M USD)",117.139,117,0.5,True,Resumen; 5.2.5.5
-D10,"AMdD, pérdida anual de valor con lambda_R = 0,30 (M USD)",35.142,35.1,0.05,True,5.2.5.5
-D11,"AMdD, pérdida anual de valor (base) en % del PIB de Madre de Dios",12.958,13,0.5,True,Resumen; 1.7; 5.2.5.5; 7.1
-D12,"AMdD, lambda_R = 0,30 en % del PIB de Madre de Dios",3.887,3.9,0.05,True,5.2.5.5
-D13,"AMdD, pérdida anual con la densidad de Asner et al. (M USD)",96.232,96.2,0.05,True,5.2.5.5
-D14,"AMdD, pérdida anual con la densidad de Asner et al. en % del PIB",10.645,10.6,0.05,True,5.2.5.5
-D15,"AMdD, pérdida anual con superficie RADD (148.930 ha) en % del PIB",33.772,34,0.5,True,5.2.5.5
-D16,"Sinú, pérdida anual con superficie RADD (5.605 ha) en % del PIB",0.048,0.05,0.005,True,5.2.5.5
-D17,Factor de las ratios con coste social del carbono de 185 USD/tCO2,7.4,7,0.5,True,5.2.5.5
-D18,"Sinú, exposición con densidad oficial IDEAM, redondeada en el Resumen (M USD)",51.776,52,0.5,True,Resumen
+D2,"Sinú, reducción bruta anual, escenario base (M USD)",9.477,9.5,0.05,True,5.2.5.5
+D3,"Sinú, reducción bruta anual (base) en % del PIB de Córdoba",0.125,0.12,0.005,True,Resumen; 1.8; 5.2.5.5; 6.2.2; 7.1
+D4,"Sinú, mínimo de la Tabla 8 en % del PIB",0.084,0.08,0.005,True,Resumen; 5.2.5.5
+D5,"Sinú, máximo de la Tabla 8 en % del PIB",0.173,0.17,0.005,True,5.2.5.5
+D6,"Sinú, densidad de píxeles perdidos del módulo (238,041) en % del PIB",0.228,0.23,0.005,True,5.2.5.5; 6.2.2
+D7,"Sinú, envolvente superior (306,08 tCO2/ha, 30 USD) en M USD",133.879,134,0.5,True,Resumen; 7.2
+D8,"Sinú, envolvente superior en % del PIB",0.352,0.35,0.005,True,Resumen; 5.2.5.5; 6.2.2; 7.1
+D9,"Sinú, envolvente: mínimo y máximo anuales (M USD), mínimo",6.415,6.4,0.05,True,5.2.5.5
+D10,"Sinú, envolvente: máximo anual (M USD)",26.776,26.8,0.05,True,5.2.5.5
+D11,"Sinú, parte emitida de inmediato con lambda_R = 0,30 en % del PIB",0.037,0.04,0.005,True,5.2.5.5
+D12,PIB de Madre de Dios 2023 en millones USD,904.011,904,0.5,True,5.2.5.5
+D13,"AMdD, reducción bruta anual, escenario base (M USD)",117.139,117,0.5,True,5.2.5.5
+D14,"AMdD, reducción bruta anual (base) en % del PIB de Madre de Dios",12.958,13,0.5,True,Resumen; 1.8; 5.2.5.5; 6.2.2; 7.1
+D15,"AMdD, mínimo de la Tabla A.2 en % del PIB",9.86,10,0.5,True,5.2.5.5
+D16,"AMdD, máximo de la Tabla A.2 en % del PIB",16.308,16,0.5,True,5.2.5.5
+D17,"AMdD, densidad de píxeles perdidos del módulo (379,7) en % del PIB",12.0,12,0.05,True,5.2.5.5; 6.2.2
+D18,"AMdD, envolvente inferior (Asner, 20 USD) en M USD",384.927,385,0.5,True,Resumen
+D19,"AMdD, envolvente inferior en % del PIB",8.516,8.5,0.05,True,Resumen; 5.2.5.5; 6.2.2; 7.1
+D20,"AMdD, envolvente superior (etiqueta 2020, 30 USD) en M USD",801.291,801,0.5,True,Resumen
+D21,"AMdD, envolvente superior en % del PIB",17.727,18,0.5,True,Resumen; 5.2.5.5; 6.2.2; 7.1
+D22,"AMdD, envolvente: mínimo anual (M USD)",76.985,77,0.5,True,5.2.5.5
+D23,"AMdD, envolvente: máximo anual (M USD)",160.258,160,0.5,True,5.2.5.5
+D24,"AMdD, densidad de Asner et al. al precio base en % del PIB",10.645,10.6,0.05,True,5.2.5.5
+D25,"AMdD, parte emitida de inmediato con lambda_R = 0,30 en % del PIB",3.887,3.9,0.05,True,5.2.5.5
+D26,"Cociente entre cuencas, densidad media de cuenca (base)",103.914,104,0.5,True,5.2.5.5; 6.2.2
+D27,"Cociente entre cuencas, media de cuenca con etiqueta 2020",95.696,96,0.5,True,5.2.5.5
+D28,"Cociente entre cuencas, píxeles perdidos: mínimo (ESA CCI)",45.833,46,0.5,True,5.2.5.5; 6.2.2
+D29,"Cociente entre cuencas, píxeles perdidos: máximo (GEDI)",65.169,65,0.5,True,5.2.5.5; 6.2.2
+D30,Impuesto colombiano al carbono 2024 en USD/tCO2,6.335,6,0.5,True,5.2.5.5
+D31,"Sinú, reducción bruta anual al precio del impuesto colombiano en % del PIB",0.032,0.03,0.005,True,5.2.5.5
+D32,Factor de las ratios con coste social del carbono de 185 USD/tCO2,7.4,7,0.5,True,5.2.5.5
+D33,"Sinú, exposición con densidad oficial IDEAM, redondeada (M USD)",51.776,52,0.5,True,5.2.4.5
+D34,"Sinú, escenario RADD provisional (5.605 ha) en M USD",18.216,18.2,0.05,True,5.2.4 (provisional)
+D35,"Sinú, escenario RADD provisional en % del PIB",0.048,0.05,0.005,True,5.2.5.5 (provisional)
+D36,"Biomasa subterránea omitida con razón raíz-tallo 0,20 (% de la biomasa total)",16.667,17,0.5,True,4.3.6.7
+D37,"Biomasa subterránea omitida con razón raíz-tallo 0,37 (% de la biomasa total)",27.007,27,0.5,True,4.3.6.7
+D38,Cociente de densidades en píxeles perdidos AMdD/Sinú,1.595,1.6,0.05,True,Anexo I
