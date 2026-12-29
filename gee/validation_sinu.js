@@ -117,9 +117,10 @@ areaHa(hansen, 30, 'HansenLoss_ha_2020_2024');
 
 // AVISO (v1.4): sort(descendente) + mosaic() deja en cada píxel la versión más
 // antigua con dato, no la más reciente (el proveedor usa first()). La superficie
-// RADD del Sinú (5.605 ha) es por ello PROVISIONAL (tesis, epígrafes 5.2.4 y
-// 5.2.4.3). El bloque se conserva sin cambios porque generó la cifra publicada;
-// el recálculo corregido, todavía no ejecutado, está en gee/radd_hansen_recalculo.js.
+// RADD del Sinú que produce este bloque (5.605 ha) se sustituyó en v1.5 por la del
+// recálculo con la última versión de la colección en su malla de 10 m: 5.763 ha
+// (gee/radd_hansen_recalculo.js). El bloque se conserva sin cambios porque generó
+// la cifra de las versiones anteriores.
 var radd = ee.ImageCollection('projects/radar-wur/raddalert/v1')
   .filterMetadata('layer', 'contains', 'alert').filterMetadata('geography', 'equals', 'sa')
   .sort('system:time_end', false).mosaic();

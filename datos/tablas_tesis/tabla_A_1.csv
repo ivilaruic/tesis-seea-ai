@@ -6,9 +6,9 @@ NDVI medio,"0,563 → 0,622","0,773 → 0,792"
 "Productividad primaria neta, NPP (tCO₂/ha·año)","23,2 → 20,8 (2020 → 2023)","48,8 → 49,6"
 "Pérdida de suelo, proxy RUSLE simplificado (t/ha·año)","0,45","0,32"
 "Verificación Landsat, Δ(S2-Landsat)","−0,033","−0,021"
-Pérdida de cubierta arbórea Hansen (ha),14.580,57.141
-Alertas RADD/GFW (ha),5.605 (provisional),148.930 (no fiable; epígrafe 5.2.4.3)
+Pérdida de cubierta arbórea Hansen (ha),14.580,42.617
+Alertas RADD/GFW (ha),5.763,41.814
 Área quemada MODIS (ha),3.246,2.757
-Pérdida con firma minera probable (ha),n/a,1.371
+Pérdida con firma minera probable (ha),n/a,1.964
 "Biomasa de carbono AGB, RF (tCO₂/ha)","132 → 140 (Δ +8,9; media de la imagen de diferencias sobre la máscara común de píxeles válidos, que no coincide con la diferencia de las medias de cada fecha)","409,8 → 414,0 (Δ +4,3; media de la imagen de diferencias sobre la máscara común de píxeles válidos, que no coincide con la diferencia de las medias de cada fecha)"
-"Exposición bruta del carbono (λR = 1,00)","≈47 M USD (Tabla 8, epígrafe 5.2.4)",≈586 M USD (Tabla A.2)
+"Exposición bruta del carbono (λR = 1,00)","≈47 M USD (Tabla 8, epígrafe 5.2.4)",≈437 M USD (Tabla A.2)

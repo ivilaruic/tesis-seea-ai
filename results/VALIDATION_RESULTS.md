@@ -39,10 +39,11 @@ Este archivo recoge las salidas de consola de los scripts de `gee/` que sustenta
 | Producción primaria neta 2020 / 2023 | 23,2 / 20,8 | tCO₂/ha·año | 500 m | anual | MODIS MOD17A3HGF |
 | Proxy de pérdida de suelo | 0,45 | t/ha·año | 1000 m | 2023-24 | CHIRPS + SRTM + NDVI |
 | Pérdida de cubierta arbórea Hansen | 14.580 | ha | 30 m | 2020-2024 | UMD Hansen GFC v1.12 |
-| Alertas RADD confirmadas (Alert = 3) | 5.605 | ha | 30 m | 2020-2024 | WUR RADD (Sentinel-1). **Cifra provisional** (véase la nota sobre RADD) |
+| Alertas RADD confirmadas (Alert = 3) | 5.763 | ha | 10 m | 2020-2024 | WUR RADD (Sentinel-1), versión `sa_20261212`; `radd_hansen_recalculo.js` |
+| Intersección Hansen ∩ RADD | 1.686 | ha | 10 m | 2020-2024 | `radd_hansen_recalculo.js` |
 | Área quemada MODIS | 3.246 | ha | 500 m | 2020-2024 | MCD64A1 |
 
-> **Nota sobre RADD (v1.4).** Las superficies RADD de este registro se obtuvieron componiendo la colección con `sort('system:time_end', false).mosaic()`, que deja en cada píxel la versión más antigua con dato, en lugar de la imagen más reciente (`first()`), como indica el proveedor. En el Alto Madre de Dios, además, la suma se hizo a 100 m sobre una máscara de 10 m. La tesis (epígrafes 5.2.4.3, 5.2.7 y 6.2.2) trata la superficie RADD del Sinú como **provisional** y la del Alto Madre de Dios como **no fiable**, y no la emplea en escenarios monetarios; la causa del exceso frente a Hansen no está identificada. El recálculo corregido, todavía no ejecutado, está en `gee/radd_hansen_recalculo.js`.
+> **Nota sobre las superficies de perturbación (v1.5).** Las superficies de pérdida Hansen y de alertas RADD del Alto Madre de Dios se recalcularon en diciembre de 2026 con `gee/radd_hansen_recalculo.js`: cada producto en su malla nativa, RADD con la versión más reciente de la colección (`first()`, versión `sa_20261212`) e intersección espacial. La suma a 100 m de `validation_madre_de_dios.js` sobrestimaba ambas superficies: Hansen, 57.141 ha frente a 42.617 ha en malla nativa (+34 %); RADD, 148.930 ha frente a 41.814 ha. En el Sinú, sumado a 30 m, la pérdida Hansen apenas cambia (14.580 ha frente a 14.604 ha) y la superficie RADD pasa de 5.605 a 5.763 ha. La composición con `sort('system:time_end', false).mosaic()` no era la causa del exceso: a igual escala da menos superficie (19.775 ha en el Alto Madre de Dios y 3.599 ha en el Sinú). Los resultados por subcuenca están en `datos/resultados_gee/recalculo_radd_hansen_subcuencas.csv`.
 
 ## Lectura económica (Sinú) — epígrafe 5.2.4 y Tabla 8 de la tesis
 En la cuenca hay un aumento neto de verdor (ΔNDVI +0,058, calculado con valores sin redondear; ΔC +0,072, es decir, +11,2 %; ΔAGB +8,9 tCO₂/ha) que convive con pérdidas localizadas de cubierta arbórea. La exposición bruta del stock de carbono en los píxeles con pérdida de cubierta arbórea es **puntual**:
@@ -61,19 +62,20 @@ Al no ser un flujo anual, la cifra no se capitaliza. Con la densidad de los píx
 | Variable | Valor | Unidad | Escala | Ventana temporal | Fuente |
 |---|---|---|---|---|---|
 | Superficie de la cuenca | 35.183,22 | km² | — | — | HydroSHEDS `hybas_8`, prefijo de `PFAF_ID` (PREFIX_LEN = 7) |
-| Pérdida de cubierta arbórea Hansen | 57.141 | ha | 100 m | 2020-2024 | UMD Hansen GFC v1.12 |
-| Alertas RADD confirmadas (Alert = 3) | 148.930,05 | ha | 100 m | 2020-2024 | WUR RADD (Sentinel-1). **Cifra no fiable; no se usa en escenarios monetarios** (véase la nota sobre RADD) |
+| Pérdida de cubierta arbórea Hansen | 42.617 | ha | malla nativa (~30 m) | 2020-2024 | UMD Hansen GFC v1.12; `radd_hansen_recalculo.js` |
+| Alertas RADD confirmadas (Alert = 3) | 41.814 | ha | 10 m | 2020-2024 | WUR RADD (Sentinel-1), versión `sa_20261212`; `radd_hansen_recalculo.js` |
+| Intersección Hansen ∩ RADD | 23.926 | ha | 10 m | 2020-2024 | `radd_hansen_recalculo.js` (56 % de la pérdida Hansen) |
 | NDVI 2020 / 2024 | 0,773 / 0,792 | – | 300 m | estación seca jun.-sep. 2020 / 2023 | Sentinel-2 |
 | Indicador de condición C (verdor) 2020 / 2024 | 0,904 / 0,926 | 0–1 | 300 m | jun–sep 2020 / 2023 | Sentinel-2 (referencia H = 0,85) |
 | NDVI Landsat 2024 | 0,813 | – | 500 m | jun–sep 2023 | Landsat 8 (diferencia S2 − Landsat = −0,021) |
 | Producción primaria neta 2020 / 2023 | 48,8 / 49,6 | tCO₂/ha·año | 500 m | anual | MODIS MOD17A3HGF |
 | Proxy de pérdida de suelo | 0,32 | t/ha·año | 1000 m | 2022-23 | CHIRPS + SRTM + NDVI |
 | Área quemada MODIS | 2.757 | ha | 500 m | 2020-2024 | MCD64A1 |
-| Pérdida con firma minera (máscara SWIR/NDVI) | 1.371 | ha | 100 m | 2020-2024 | Hansen ∩ SWIR alto / NDVI bajo |
+| Pérdida con firma minera (máscara SWIR/NDVI) | 1.964 | ha | malla nativa (~30 m) | 2020-2024 | Hansen ∩ SWIR alto / NDVI bajo |
 
 > **Nota sobre la delimitación.** El Sinú es una cuenca costera independiente y se selecciona bien con `MAIN_BAS` de HydroBASINS. El Alto Madre de Dios, en cambio, es un afluente amazónico, y `MAIN_BAS` arrastra toda la red amazónica aguas arriba (unos 5,9 millones de km² en la primera ejecución). Por eso se delimita por coincidencia de prefijo del código Pfafstetter (`PFAF_ID`) en el nivel más fino `hybas_8`. El ajuste de `PREFIX_LEN` está documentado en los comentarios `FIX` de los scripts: con 6 dígitos salen 125.554 km² y con 7, 35.183 km², que es el valor adoptado.
 
-> La pérdida con firma minera (1.371 ha) es una fracción pequeña de la pérdida Hansen total (57.141 ha) y probablemente infraestima la superficie minera (el filtro espectral, B11 > 0,25 y NDVI < 0,3, omite pozas inundadas, zonas revegetadas y la pérdida de 2024), aunque no es una cota inferior estricta: puede incluir falsos positivos, como barras fluviales, deslizamientos o suelo desnudo. El resto de la pérdida no puede atribuirse a una causa concreta sin un análisis de impulsores.
+> La pérdida con firma minera (1.964 ha) es una fracción pequeña de la pérdida Hansen total (42.617 ha) y probablemente infraestima la superficie minera (el filtro espectral, B11 > 0,25 y NDVI < 0,3, omite pozas inundadas, zonas revegetadas y la pérdida de 2024), aunque no es una cota inferior estricta: puede incluir falsos positivos, como barras fluviales, deslizamientos o suelo desnudo. El resto de la pérdida no puede atribuirse a una causa concreta sin un análisis de impulsores.
 
 ## Random Forest — `rf_biomass_mdb_to_madrededios.js` (etiqueta: NASA/ORNL `agb`, 2010, 300 m)
 | Variable | Valor | Unidad | Notas |
@@ -93,12 +95,12 @@ Al no ser un flujo anual, la cifra no se capitaliza. Con la densidad de los píx
 ## Lectura económica (Alto Madre de Dios) — epígrafe 5.2.4.3 y Anexo I (Tabla A.2) de la tesis
 La exposición del stock de carbono asociada a la pérdida de cubierta arbórea es localizada:
 
-57.141 ha × ≈410 tCO₂/ha ≈ 23,4 MtCO₂ → a 25 USD/tCO₂, ≈ **585,7 millones de USD**.
+42.617 ha × ≈410 tCO₂/ha ≈ 17,5 MtCO₂ → a 25 USD/tCO₂, ≈ **436,8 millones de USD**.
 
-- Sensibilidad a la densidad (390–430 tCO₂/ha) y al precio (20–30 USD/tCO₂): de 446 a 737 millones.
-- La fracción de liberación λ_R no acota la reducción del stock; fecha la emisión. Con λ_R = 0,30 y 0,60, la parte emitida de inmediato sería de 175,7 y 351,4 millones.
-- Repartida en cinco años, la reducción bruta anual equivale a cerca del 13 % del PIB de Madre de Dios (8,5–18 % según la densidad y el precio; 12 % con la densidad de los píxeles perdidos; epígrafe 5.2.5.5).
+- Sensibilidad a la densidad (390–430 tCO₂/ha) y al precio (20–30 USD/tCO₂): de 332 a 550 millones.
+- La fracción de liberación λ_R no acota la reducción del stock; fecha la emisión. Con λ_R = 0,30 y 0,60, la parte emitida de inmediato sería de 131,0 y 262,1 millones.
+- Repartida en cinco años, la reducción bruta anual equivale a cerca del 9,7 % del PIB de Madre de Dios (6,4–13 % según la densidad y el precio; 9 % con la densidad de los píxeles perdidos; epígrafe 5.2.5.5).
 
-La cifra es un orden de magnitud superior a la del Sinú porque la superficie perdida es unas 3,9 veces mayor y la densidad de carbono, unas 3,2 veces más alta. Como en el Sinú, es una exposición puntual del stock y no un flujo anual, de modo que no se capitaliza.
+La cifra es un orden de magnitud superior a la del Sinú porque la superficie perdida es unas 2,9 veces mayor y la densidad de carbono, unas 3,2 veces más alta. Como en el Sinú, es una exposición puntual del stock y no un flujo anual, de modo que no se capitaliza.
 
 > La producción primaria neta no equivale al secuestro neto. La densidad de biomasa es una aproximación relativa anclada en la línea base NASA/ORNL de 2010, no un inventario anual absoluto. La sensibilidad a una etiqueta de 2020 se cuantifica en el epígrafe 5.2.4.7 (`datos/resultados_gee/sensibilidad_etiqueta_2020.csv`).

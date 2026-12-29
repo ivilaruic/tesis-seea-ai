@@ -132,20 +132,24 @@ meanBand(R.multiply(0.03).multiply(LS).multiply(Cf).rename('A'), 'A', 1000,
 var gfc = ee.Image('UMD/hansen/global_forest_change_2024_v1_12');
 var hansen = gfc.select('lossyear').gte(20).and(gfc.select('lossyear').lte(24)).clip(aoi);
 Map.addLayer(hansen.selfMask(), {palette: ['red']}, 'Hansen Loss 2020-2024');
+// AVISO (v1.5): esta suma a 100 m dio 57.141 ha. En la malla nativa de Hansen la
+// superficie es de 42.617 ha (gee/radd_hansen_recalculo.js), que es la cifra que
+// usa la tesis desde la versión v23. La línea se conserva sin cambios porque es
+// la que generó la cifra de las versiones anteriores.
 areaHa(hansen, 100, 'HansenLoss_ha_2020_2024');
 
 // FIX (post first run): the RADD alert collection covers all of South
 // America; without a spatial filter before mosaic(), the sort+mosaic over
 // the full continent-scale collection timed out on this AOI. Restrict to the
 // AOI up front, and use a coarser scale for the area sum (30 m timed out).
-// AVISO (v1.4): la superficie RADD que produce este bloque (148.930 ha) NO se
-// considera fiable y la tesis no la usa en escenarios monetarios (epígrafe
-// 5.2.4.3). Motivos: (1) sort(descendente) + mosaic() deja en cada píxel la
+// AVISO (v1.4, actualizado en v1.5): la superficie RADD que produce este bloque
+// (148.930 ha) no es fiable. El recálculo a resolución nativa da 41.814 ha
+// (gee/radd_hansen_recalculo.js; tesis, epígrafe 5.2.4.3). Motivos: (1) sort(descendente) + mosaic() deja en cada píxel la
 // versión más antigua con dato, no la más reciente (el proveedor usa first());
 // (2) la suma a 100 m de una máscara categórica de 10 m lee niveles agregados
 // de la pirámide y puede dilatarla; (3) este script no exporta RADD a
 // resolución nativa. El bloque se conserva sin cambios porque es el que generó
-// la cifra publicada. El recálculo corregido, todavía no ejecutado, está en
+// la cifra de las versiones anteriores. El recálculo corregido, ya ejecutado, está en
 // gee/radd_hansen_recalculo.js.
 var radd = ee.ImageCollection('projects/radar-wur/raddalert/v1')
   .filterBounds(aoi)
@@ -168,6 +172,7 @@ var miningSignature = hansen.selfMask()
   .updateMask(c24.select('B11').gt(0.25).and(nd24.lt(0.3)));
 Map.addLayer(miningSignature.selfMask(), {palette: ['yellow']},
   'Loss with likely mining signature (high SWIR + low NDVI)', false);
+// AVISO (v1.5): esta suma a 100 m dio 1.371 ha; en la malla nativa de Hansen son 1.964 ha.
 areaHa(miningSignature, 100, 'MiningLikeLoss_ha_2020_2024');
 
 print('NOTE — paste here the carbon stock (AGB) from rf_biomass_mdb_to_madrededios.js once ' +

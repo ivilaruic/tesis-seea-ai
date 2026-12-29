@@ -38,9 +38,12 @@
 - **Validación de campo.** No se ha hecho: se solicitaron los datos al IDEAM y a RAINFOR sin obtener acceso.
 - **Demostración sintética.** La carpeta `python_pipeline/` usa datos sintéticos (`offline_sample`) y **no** reproduce resultados empíricos de la tesis.
 
-## Superficies RADD: estado y recálculo pendiente (v1.4)
-- Las superficies RADD registradas (5.605 ha en el Sinú; 148.930 ha en el Alto Madre de Dios) se obtuvieron con `sort('system:time_end', false).mosaic()`, que deja en cada píxel la versión más antigua con dato; el proveedor indica `first()`.
-- En el Alto Madre de Dios, la suma se hizo además a 100 m sobre una máscara de 10 m. La tesis considera esa cifra no fiable y no la usa en escenarios monetarios; la del Sinú es provisional. La causa del exceso frente a Hansen no está identificada.
-- `gee/radd_hansen_recalculo.js` contiene el recálculo corregido (última versión de la colección, mallas nativas, intersección Hansen∩RADD y diagnóstico de versión frente a escala). No se ha ejecutado: ninguna cifra de la tesis procede de él.
-- Los scripts originales se conservan sin cambios de código porque son los que generaron las cifras publicadas; solo se han añadido avisos en los comentarios.
+## Superficies de perturbación: recálculo a resolución nativa (v1.5)
+- `gee/radd_hansen_recalculo.js` se ejecutó en diciembre de 2026 (RADD, versión `sa_20261212`; Hansen GFC 2024 v1.12). Suma cada producto en su malla nativa por subcuencas, toma la versión más reciente de la colección RADD con `first()` y calcula la intersección Hansen∩RADD.
+- Resultado en el Alto Madre de Dios: pérdida Hansen, 42.617 ha (57.141 ha con la suma a 100 m de `validation_madre_de_dios.js`); alertas RADD confirmadas, 41.814 ha (148.930 ha a 100 m); intersección, 23.926 ha. La suma a 100 m sobrestimaba ambas superficies; la comprobación en la malla de 10 m da 42.633 ha de pérdida Hansen.
+- Resultado en el Sinú: pérdida Hansen, 14.604 ha en malla nativa (14.580 ha a 30 m, cifra que mantiene la tesis); alertas RADD, 5.763 ha (5.605 ha en v1.4); intersección, 1.686 ha.
+- La composición con `sort('system:time_end', false).mosaic()` no explicaba el exceso: a igual escala da menos superficie que `first()`.
+- La pérdida con firma minera del Alto Madre de Dios, sumada también a 100 m (1.371 ha), es de 1.964 ha en la malla nativa de Hansen.
+- Las densidades en los píxeles perdidos (`validation_tropical_ind.js`) son medias calculadas a 100 m y no se han recalculado; el área quemada MODIS se suma en su resolución nominal de 500 m.
+- Los scripts originales se conservan sin cambios de código; solo se han añadido avisos en los comentarios. Tablas: `datos/resultados_gee/recalculo_radd_hansen_subcuencas.csv`.
 

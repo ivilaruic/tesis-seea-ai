@@ -32,7 +32,7 @@ dens = {(r['cuenca'], r['fuente']): r for r in csv.DictReader(open(os.path.join(
 lab20 = {r['cuenca']: r for r in csv.DictReader(open(os.path.join(D, 'sensibilidad_etiqueta_2020.csv'), encoding='utf-8')) if '2020' in r['etiqueta']}
 ex = lambda cu, f: float(dens[(cu, f)]['exposicion_con_densidad_pixeles_perdidos_MUSD'])
 items = {'Sinú': dict(rng=(32.1, 65.6), base=47.4, ref=('IDEAM (densidad oficial)', 51.8)),
-         'Alto Madre de Dios': dict(rng=(445.7, 737.1), base=585.7, ref=('Asner et al. (2010)', 481.2))}
+         'Alto Madre de Dios': dict(rng=(332.4, 549.8), base=436.8, ref=('Asner et al. (2010)', 358.9))}
 fig, axs = plt.subplots(2, 1, figsize=(10, 5.6))
 for ax, (cu, d) in zip(axs, items.items()):
     pts = [(d['ref'][0], d['ref'][1], 's', '#555'),

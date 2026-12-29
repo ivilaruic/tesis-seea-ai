@@ -5,7 +5,9 @@ indicador de condición C (L = 0.05; H = 0.85),0.642,0.714,0-1,300 m,Sentinel-2,
 NDVI Landsat 8,,0.655,índice,500 m,Landsat 8 (diferencia S2 - Landsat = -0.033),validation_sinu.js
 producción primaria neta (2020 y 2023),23.2,20.8,tCO2/ha·año,500 m,MODIS MOD17A3HGF,validation_sinu.js
 proxy de pérdida de suelo (RUSLE),,0.45,t/ha·año,1000 m,CHIRPS + SRTM + NDVI,validation_sinu.js
-pérdida de cubierta arbórea Hansen 2020-2024,,14580,ha,30 m,Hansen GFC v1.12,validation_sinu.js
-alertas RADD 2020-2024,,5605,ha,30 m,WUR RADD (Sentinel-1); cifra provisional (mosaic en orden descendente),validation_sinu.js
+pérdida de cubierta arbórea Hansen 2020-2024,,14580,ha,30 m,Hansen GFC v1.12 (en malla nativa: 14604 ha; recálculo v1.5),validation_sinu.js
+alertas RADD 2020-2024,,5763,ha,malla nativa (10 m),WUR RADD (Sentinel-1); última versión de la colección (sa_20261212); recálculo v1.5 (v1.4: 5605 ha a 30 m),radd_hansen_recalculo.js
+intersección Hansen ∩ RADD 2020-2024,,1686,ha,10 m,recálculo v1.5,radd_hansen_recalculo.js
+pérdida Hansen dentro del dominio de RADD,,2786,ha,10 m,recálculo v1.5,radd_hansen_recalculo.js
 área quemada MODIS 2020-2024,,3246,ha,500 m,MODIS MCD64A1,validation_sinu.js
 densidad de carbono de la biomasa aérea (Random Forest),132.3,139.7,tCO2/ha,500 m,módulo Random Forest (configuración B),rf_biomass_mdb_to_sinu.js

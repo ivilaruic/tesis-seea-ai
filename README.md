@@ -14,7 +14,7 @@ Este repositorio reúne todo lo que sustenta las cifras empíricas de la tesis:
 
 Parte del repositorio de trabajo del proyecto, con todo su historial de cambios, e incorpora las validaciones y la documentación elaboradas para el depósito. Cada tabla y cada epígrafe con resultados cuantitativos se puede rastrear hasta un script de Google Earth Engine y un archivo de datos (véase `docs/correspondencia_tesis.md`).
 
-> **Versión de depósito:** la versión que corresponde exactamente al texto depositado es la *release* etiquetada `v1.4-deposito` (las etiquetas `v1.0`–`v1.3` se conservan como versiones históricas).
+> **Versión de depósito:** la versión que corresponde exactamente al texto depositado es la *release* etiquetada `v1.5-deposito` (las etiquetas `v1.0`–`v1.4` se conservan como versiones históricas). La versión `v1.5` sustituye las superficies de perturbación del Alto Madre de Dios, sumadas a 100 m hasta `v1.4`, por las calculadas a resolución nativa (véase `docs/reproducibilidad.md`).
 
 ---
 
@@ -30,7 +30,8 @@ gee/                         Scripts de Google Earth Engine (JavaScript) que gen
   rf_biomass_mdb_to_madrededios.js  Random Forest de biomasa: Murray–Darling → Alto Madre de Dios
   validation_tropical_ind.js   Comparación con ESA CCI y GEDI; cuencas retenidas (epígrafe 5.2.4.6)
   validation_blocks_label2020.js  Validación por bloques y etiqueta de 2020 (epígrafe 5.2.4.7)
-  radd_hansen_recalculo.js     Recálculo corregido de RADD, Hansen y su intersección a resolución nativa (NO ejecutado; epígrafes 5.2.4.3 y 6.2.2)
+  radd_hansen_recalculo.js     Superficies de RADD, Hansen y su intersección a resolución nativa (epígrafes 5.2.4, 5.2.4.3 y 6.2.2)
+  firma_minera_recalculo.js    Pérdida con firma minera y área quemada del Alto Madre de Dios en malla nativa (epígrafe 5.2.4.3)
 calculos/
   verificar_cifras_tesis.py  Recalcula las 79 cifras derivadas de la tesis (escenarios, contrastes, conversiones) y las compara con el texto
   verificacion_cifras.csv    Resultado de la verificación (79 de 79 coinciden)
@@ -70,8 +71,8 @@ Toda la documentación está en español. Algunos comentarios internos del códi
 |---|---|---|
 | Ajuste del Random Forest en Murray–Darling | R² = 0,77; RMSE = 13,2 tC/ha | `datos/resultados_gee/random_forest_metricas.csv` |
 | Validación cruzada por bloques de 1° | R² = 0,76 | `datos/resultados_gee/validacion_cruzada_bloques.csv` |
-| Pérdida de cubierta arbórea (Hansen GFC) 2020–2024 | Sinú: 14.580 ha. Alto Madre de Dios: 57.141 ha | `sinu_indicadores.csv`, `madre_de_dios_indicadores.csv` |
-| Exposición bruta del stock de carbono (escenario base) | Sinú: 47,4 M USD (32,1–65,6). Alto Madre de Dios: 585,7 M USD (446–737) | `datos/tablas_tesis/tabla_8.csv`, `tabla_A_2.csv` |
+| Pérdida de cubierta arbórea (Hansen GFC) 2020–2024 | Sinú: 14.580 ha. Alto Madre de Dios: 42.617 ha (malla nativa) | `sinu_indicadores.csv`, `madre_de_dios_indicadores.csv` |
+| Exposición bruta del stock de carbono (escenario base) | Sinú: 47,4 M USD (32,1–65,6). Alto Madre de Dios: 436,8 M USD (332–550) | `datos/tablas_tesis/tabla_8.csv`, `tabla_A_2.csv` |
 | Comparación con ESA CCI y GEDI (configuración de la tesis) | densidades medias, en los puntos de evaluación comunes, entre un 3 % y un 21 % por debajo de ambos productos | `comparacion_productos_referencia.csv` |
 | Prueba con cuenca retenida | el modelo no se transfiere sin recalibración | `comparacion_productos_referencia.csv` (configuración C) |
 | Sensibilidad a la etiqueta de 2020 | densidades entre un 14 % y un 26 % más altas; con la densidad media de cuenca, las exposiciones siguen dentro de los rangos (con la de los píxeles perdidos, el Sinú alcanza 104,5 M USD y los supera) | `sensibilidad_etiqueta_2020.csv` |

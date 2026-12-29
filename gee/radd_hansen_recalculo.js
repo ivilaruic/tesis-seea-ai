@@ -4,10 +4,14 @@
 // Qué hace: recálculo corregido de las superficies de perturbación 2020-2024
 //   (alertas RADD confirmadas, pérdida Hansen GFC y su intersección) en el río
 //   Sinú y en el Alto Madre de Dios, a resolución nativa.
-// Estado: NO EJECUTADO en la versión v1.4-deposito. Ninguna cifra de la tesis
-//   procede de este script. Se publica para que el recálculo declarado como
-//   pendiente en los epígrafes 5.2.4.3, 5.2.7 y 6.2.2 sea reproducible.
-// Dónde se usa en la tesis: epígrafes 5.2.4.3 y 6.2.2 (recálculo pendiente).
+// Estado: EJECUTADO en diciembre de 2026 (versión v1.5-deposito), con la versión
+//   sa_20261212 de la colección RADD. De él proceden las superficies de pérdida
+//   Hansen y de alertas RADD del Alto Madre de Dios, la superficie RADD del Sinú
+//   y las intersecciones (datos/resultados_gee/recalculo_radd_hansen_subcuencas.csv).
+//   Resultado: la suma a 100 m de los scripts originales sobrestimaba las
+//   superficies del Alto Madre de Dios (Hansen: 57.141 ha frente a 42.617 ha en
+//   malla nativa; RADD: 148.930 ha frente a 41.814 ha).
+// Dónde se usa en la tesis: epígrafes 5.2.4, 5.2.4.3, 5.2.7 y 6.2.2; Tablas 7, 9 y A.1.
 // Ejecución: Google Earth Engine Code Editor. Exporta tablas a Drive
 //   (carpeta SEEA_AI_VALIDATION); poner CUENCA = 'sinu' o 'mdd'.
 //
@@ -88,13 +92,14 @@ function sum100(img, name) {     // reproduce la suma a 100 m de los scripts ori
     scale: 100, maxPixels: 1e13, tileScale: 16, bestEffort: true});
   print(name, v);
 }
-sum100(raddOldC, 'RADD_mosaic_ha_100m (cifra publicada: 148.930 MdD)');
+sum100(raddOldC, 'RADD_mosaic_ha_100m (cifra de v1.4: 148.930 MdD)');
 sum100(raddC, 'RADD_first_ha_100m');
 
 // ----- Exportación a resolución nativa (si las tablas agotan el tiempo, sumar en local) -----
 Export.image.toDrive({image: raddC.toByte(), description: CUENCA + '_RADD_2020_2024_10m',
   region: aoi, crs: p10, maxPixels: 1e13, folder: 'SEEA_AI_VALIDATION'});
 
-// Lectura: si RADD_ha_10m queda muy por debajo de la cifra publicada, el exceso se debe a la
-// suma a 100 m (dilatación de la máscara en la pirámide). La comparación entre RADD_mosaic_ha_10m
-// y RADD_ha_10m aísla el efecto de la versión de la colección.
+// Lectura (resultado de la ejecución de diciembre de 2026): RADD_ha_10m (41.814 ha en el Alto
+// Madre de Dios) queda muy por debajo de la suma a 100 m (148.930 ha), de modo que el exceso se
+// debía a la escala de la suma. La comparación entre RADD_mosaic_ha_10m (19.775 ha) y RADD_ha_10m
+// aísla el efecto de la versión de la colección, que actúa en sentido contrario.

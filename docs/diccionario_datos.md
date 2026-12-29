@@ -40,3 +40,6 @@ Cada archivo `tabla_N.csv` reproduce la tabla N de la tesis. La primera fila con
 - **Tablas 4 y 6:** notación y correspondencia operativa.
 - **Tablas 7–13:** resultados y comparaciones.
 - **Tablas A.1 y A.2 (Anexo I):** cuentas paralelas y sensibilidad del Alto Madre de Dios.
+
+### `recalculo_radd_hansen_subcuencas.csv` (v1.5)
+Superficies 2020–2024 en hectáreas, por subcuenca HydroBASINS (`HYBAS_ID`) y total por cuenca, calculadas con `gee/radd_hansen_recalculo.js` en la malla nativa de cada producto: `Hansen_ha_nativo` (pérdida Hansen, ~30 m), `RADD_ha_10m` (alertas RADD confirmadas, última versión de la colección), `RADD_mosaic_ha_10m` (composición antigua con `mosaic`, solo como diagnóstico), `Hansen_y_RADD_ha` (intersección), `Solo_Hansen_ha`, `Solo_RADD_ha` y `Hansen_en_dominio_RADD_ha` (pérdida Hansen dentro de la línea base de bosque de RADD).

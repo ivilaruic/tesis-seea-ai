@@ -142,7 +142,7 @@ meanValue(dNDVI.updateMask(hansenLoss), 'S2_dNDVI_over_HansenLoss');  // expect 
 var radd = ee.ImageCollection('projects/radar-wur/raddalert/v1')
   .filterMetadata('layer', 'contains', 'alert')
   .filterMetadata('geography', 'equals', 'sa');     // South America
-// AVISO (v1.4): mismo procedimiento provisional que validation_sinu.js; véase gee/radd_hansen_recalculo.js.
+// AVISO (v1.4, actualizado en v1.5): mismo procedimiento que validation_sinu.js; la superficie RADD vigente es la de gee/radd_hansen_recalculo.js.
 var raddImg = radd.sort('system:time_end', false).mosaic();
 var raddYear = raddImg.select('Date').divide(1000).floor();      // years since 2000
 var raddConfirmed = raddImg.select('Alert').eq(3)
